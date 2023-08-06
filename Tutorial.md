@@ -11,6 +11,7 @@ Also, this framework adopts a naming convention for template, JavaScript, and CS
 In this tutorial, we will explain these basic concepts and how to use the framework in detail.
 
 
+
 ## Creating and Understanding Controllers
 
 In this section, we'll explain how to construct controllers and the role they play within the framework.
@@ -53,6 +54,7 @@ class SampleController extends ControllerBase
 The `preAction()` method is where you write the code to be executed before each Action is called. The ControllerBase class, which is the superclass of Controller, implements the basic features needed for website construction. For example, `setTitle()` provides the ability to set the page's `<title/>` tag, and `setString()` provides the ability to pass a string to a variable written in the template file.
 
 Smarty is adopted as the template engine. This simplifies the generation of HTML and display of data.
+
 
 
 ## Template Management and Configuration
