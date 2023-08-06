@@ -53,3 +53,26 @@ class SampleController extends ControllerBase
 The `preAction()` method is where you write the code to be executed before each Action is called. The ControllerBase class, which is the superclass of Controller, implements the basic features needed for website construction. For example, `setTitle()` provides the ability to set the page's `<title/>` tag, and `setString()` provides the ability to pass a string to a variable written in the template file.
 
 Smarty is adopted as the template engine. This simplifies the generation of HTML and display of data.
+
+
+## Template Management and Configuration
+
+In our framework, we have adopted Smarty as our template engine. The template files are arranged in the following structure:
+
+- `/view/compile/`: The compiled template files.
+- `/view/source/{ControllerName}/*.tpl`: Template files for each controller.
+- `/view/source/*.tpl`: Common template files shared across the application.
+
+For security reasons, we recommend setting the document root to the `htdocs` directory within your project folder. If there's a necessity to set the project folder as your document root, please move the `/view` directory to a location that's either within the document root or inaccessible from outside.
+
+Additionally, you would need to revise the constants defined in `/ini/xSystemIni.php` according to the new location of the moved directory:
+
+```php
+// VIEW
+const DIR_SMARTY_TEMPLATE = DIR_ROOT . 'view/source';   // SMARTY TEMPLATE
+const DIR_SMARTY_COMPILE = DIR_ROOT . 'view/compile';   // SMARTY TEMPLATE COMPILE
+const DIR_SMARTY_CONFIG = DIR_ROOT . 'view/config';     // SMARTY CONFIG
+const DIR_SMARTY_PLUGINS = DIR_ROOT . 'view/plugins';   // SMARTY PLUGIN
+```
+
+Through this configuration, management and maintenance of template files can be conducted efficiently.
