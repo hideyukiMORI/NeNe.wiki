@@ -1,0 +1,11 @@
+# Framework Structure and Request Routing
+
+This framework adopts a Front Controller model. This means that all HTTP requests are processed by the Dispatcher class, which routes each request to the appropriate resource (controller and method). This design pattern helps to organize and manage the code, and simplifies the generation of responses to various types of requests (such as GET, POST, etc.) and data formats (like HTML, JSON, etc.).
+
+In this framework, the format of URLs is specified as 'ControllerClassName/MethodName'. The class and method to be executed are determined by this URL. This allows you to intuitively understand which URL corresponds to which controller and method.
+
+For instance, the URL http://yourwebsite.com/product/show would execute the 'showAction' method of the 'ProductController' class.
+
+Also, this framework adopts a naming convention for template, JavaScript, and CSS files as 'ClassName/MethodName.tpl', 'ClassName/MethodName.js', 'ClassName/MethodName.css' respectively. This makes it easier to track which controller and method correspond to which view files, JavaScript files, and CSS files.
+
+In this tutorial, we will explain these basic concepts and how to use the framework in detail.
