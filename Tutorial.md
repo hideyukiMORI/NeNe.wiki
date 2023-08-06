@@ -78,3 +78,36 @@ const DIR_SMARTY_PLUGINS = DIR_ROOT . 'view/plugins';   // SMARTY PLUGIN
 ```
 
 Through this configuration, management and maintenance of template files can be conducted efficiently.
+
+
+
+## Template Search Order and Example of Template Usage
+
+When accessing via the browser with {Controller class name}/{method name}, the template files are searched for in the following order. If a file exists, that file will be loaded.
+
+- `/view/{Controller class name}/{method name}.tpl`
+- `/view/{Controller class name}/common.tpl`
+- `/view/{Controller class name}.tpl`
+- `/view/common.tpl`
+
+Here is a sample template for a site login screen:
+
+```php
+{include file='head_01.tpl'}{include file='head_02.tpl'}
+
+                <p class="information">
+                    {$t_contents}
+                </p>
+
+                <div class="login__form_block">
+                    <div id="app" class="hidden">
+                        {include file='../components/loginform.tpl'}
+                    </div>
+                </div>
+
+{include file='footer.tpl'}
+```
+
+For more details on how to use the template, please refer to the official Smarty page.
+
+
