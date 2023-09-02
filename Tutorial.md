@@ -128,3 +128,12 @@ When accessing the framework via a browser using a specific URL in the format `{
 4. `/htdocs/js/{Controller class name}/{method name}.js`: Scripts unique to a specific method within a controller.
 
 It's important to note that beyond loading these files based on the aforementioned rules, the framework doesn't interfere with the directory. This means users have the flexibility to integrate mechanisms like SCSS auto-compilation or to use any JavaScript framework of their choice. This design choice ensures that developers have the freedom to extend or customize their asset pipeline as needed.
+
+### Asset File Versioning
+
+
+もちろん、以下がその英訳です。
+
+Asset File Versioning
+
+This framework searches for asset files based on the specified rules. If a file is found, it uses the `filemtime` function to retrieve the file's last modified timestamp. When referencing the file in the HTML header, it appends the timestamp in the format `?unixtimestamp`. This method is implemented to prevent outdated caches from being mistakenly used when a file gets updated.
