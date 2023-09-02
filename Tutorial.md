@@ -120,3 +120,11 @@ When accessing the framework via a browser using a specific URL in the format `{
 2. `/htdocs/css/{Controller class name}.css`: Styles specific to a particular controller but shared across its methods.
 3. `/htdocs/css/{Controller class name}/common.css`: Alternative location for styles specific to a controller but shared across its methods.
 4. `/htdocs/css/{Controller class name}/{method name}.css`: Styles unique to a specific method within a controller.
+
+### JavaScript Files:
+1. `/htdocs/js/common.js`: Common scripts shared across all controllers and methods.
+2. `/htdocs/js/{Controller class name}.js`: Scripts specific to a particular controller but shared across its methods.
+3. `/htdocs/js/{Controller class name}/common.js`: Alternative location for scripts specific to a controller but shared across its methods.
+4. `/htdocs/js/{Controller class name}/{method name}.js`: Scripts unique to a specific method within a controller.
+
+It's important to note that beyond loading these files based on the aforementioned rules, the framework doesn't interfere with the directory. This means users have the flexibility to integrate mechanisms like SCSS auto-compilation or to use any JavaScript framework of their choice. This design choice ensures that developers have the freedom to extend or customize their asset pipeline as needed.
