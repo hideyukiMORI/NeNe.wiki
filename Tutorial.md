@@ -132,3 +132,26 @@ It's important to note that beyond loading these files based on the aforemention
 ### Asset File Versioning
 
 This framework searches for asset files based on the specified rules. If a file is found, it uses the `filemtime` function to retrieve the file's last modified timestamp. When referencing the file in the HTML header, it appends the timestamp in the format `?unixtimestamp`. This method is implemented to prevent outdated caches from being mistakenly used when a file gets updated.
+
+## Database Configuration and Usage
+
+Our framework supports both MySQL and SQLite3 databases. In this section, we'll guide you through the process of setting up a MySQL database and how to use it within the framework.
+
+### Connection Settings
+
+To set up your database connection, navigate to `/ini/xSystemIni.php`. In this file, you'll find a section dedicated to database connection details. Please update this section with the appropriate details for your MySQL database:
+
+```php
+// データベース接続設定
+const DB_TYPE = 'SQLite3';              // TYPE [MySQL|SQLite3]
+const DB_DIR  = DIR_ROOT . 'data/';     // DIRECTORY FOR SQLite3 DATABASE
+const DB_FILE = 'nene.db';              // FILE NAME FOR SQLite3 DATABASE
+const DB_USER = 'root';                 // USERNAME
+const DB_PASS = '';                     // PASSWORD
+const DB_HOST = 'localhost';            // HOSTNAME
+const DB_NAME = 'nene-php';             // DATABASE NAME
+```
+
+Make sure to set `DB_TYPE` to `MySQL`. You can leave the `DB_DIR` and `DB_FILE` constants as they are, as these are specific to SQLite3 setups.
+
+
