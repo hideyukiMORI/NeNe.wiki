@@ -131,9 +131,4 @@ It's important to note that beyond loading these files based on the aforemention
 
 ### Asset File Versioning
 
-
-もちろん、以下がその英訳です。
-
-Asset File Versioning
-
 This framework searches for asset files based on the specified rules. If a file is found, it uses the `filemtime` function to retrieve the file's last modified timestamp. When referencing the file in the HTML header, it appends the timestamp in the format `?unixtimestamp`. This method is implemented to prevent outdated caches from being mistakenly used when a file gets updated.
