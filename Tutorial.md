@@ -111,3 +111,6 @@ Here is a sample template for a site login screen:
 For more details on how to use the template, please refer to the official Smarty page.
 
 
+## Asset Management (JavaScript & Stylesheets)
+
+When accessing the framework via a browser using a specific URL in the format `{Controller class name}/{method name}`, the framework searches for JavaScript and CSS files based on the rules outlined below. If the files exist, they are loaded in the order specified.
