@@ -114,3 +114,9 @@ For more details on how to use the template, please refer to the official Smarty
 ## Asset Management (JavaScript & Stylesheets)
 
 When accessing the framework via a browser using a specific URL in the format `{Controller class name}/{method name}`, the framework searches for JavaScript and CSS files based on the rules outlined below. If the files exist, they are loaded in the order specified.
+
+### CSS Files:
+1. `/htdocs/css/common.css`: Common styles shared across all controllers and methods.
+2. `/htdocs/css/{Controller class name}.css`: Styles specific to a particular controller but shared across its methods.
+3. `/htdocs/css/{Controller class name}/common.css`: Alternative location for styles specific to a controller but shared across its methods.
+4. `/htdocs/css/{Controller class name}/{method name}.css`: Styles unique to a specific method within a controller.
