@@ -171,7 +171,7 @@ For illustrative purposes, let's walk through creating a model for a user table.
 | created_at  | datetime     | YES  |     | NULL    |                |
 | updated_at  | datetime     | YES  |     | NULL    |                |
 
-Using the column details above, we'll construct the User Model class. This class, which extends DataModelBase, will encapsulate the aforementioned columns as properties:
+Using the column details above, we'll construct the `User` Model class. This class, which extends `DataModelBase`, will encapsulate the aforementioned columns as properties:
 
 ```php
 <?php
