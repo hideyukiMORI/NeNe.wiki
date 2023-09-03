@@ -206,3 +206,27 @@ class UserModel extends DataModelBase
 ```
 
 When designing your application, leverage this model structure to ensure a systematic approach to database interactions.
+
+
+### The `$schema` Variable
+
+The `$schema` variable represents the type information for each column in the table. The supermodel `DataModelBase` already provides constants tailored for these types.
+
+```php
+<?php
+abstract class DataModelBase
+{
+    protected const BOOLEAN       = 'boolean';
+    protected const INTEGER       = 'integer';
+    protected const DOUBLE        = 'double';
+    protected const FLOAT         = 'double';
+    protected const STRING        = 'string';
+    protected const DATETIME      = 'dateTime';
+    protected const DATE          = 'date';
+}
+```
+
+Incorporate these constants to consistently define and manage the data types within your models.
+
+
+
