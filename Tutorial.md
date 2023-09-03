@@ -298,4 +298,24 @@ $result = $user->validate('ColumnName', 'testValue');
 ```
 
 
+## Mapper Creation and Utilization
+
+### Designing the Model and Mapper
+
+In this framework's data handling, we utilize two primary components: the model and the mapper.
+
+### Model
+
+- Represents each row of a database table as an object.
+- The model functions as an entity possessing data attributes and behaviors.
+- In this framework, the `setParam()` method can be used to set the values for each attribute (or column) of the model.
+
+### Mapper
+
+- Manages interactions between the database and the model.
+- The mapper is responsible for operations on the database, such as creating, reading, updating, and deleting model objects.
+- For instance, you can add model data to a database table using the `insert()` method.
+
+
+
 
