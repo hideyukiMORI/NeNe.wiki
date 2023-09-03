@@ -245,3 +245,57 @@ The `$validation` variable defines validation rules for data before it's saved t
 
 Using the `$validation` variable, you can clearly define and manage validation requirements for each model property.
 
+
+## Model Parameter Configuration
+
+### Using `setParam()`
+
+After initializing the model, you can set parameters using the `setParam()` method. This method supports method chaining, allowing you to set multiple parameters consecutively.
+
+```php
+<?php
+use Nene\Xion\ControllerBase;
+
+$user = new Database\User();
+$user->setParam('user_id', '123')
+	->setParam('user_pass', 'password')
+	->setParam('user_name', 'Mary Smith')
+	->setParam('e_mail', 'user@example.com');
+```
+
+If a parameter violates validation, an exception like the following is thrown:
+
+```php
+<?php
+throw new \Exception('Parameter ' . $prop . ' is a validation error. (value : ' . $val . ')');
+```
+
+### Using `set()`
+
+If you want to avoid exceptions, it's recommended to use the `set()` method. This method won't update the parameter if a validation error occurs and will return `false`.
+
+```php
+<?php
+use Nene\Xion\ControllerBase;
+
+$user = new Database\User();
+$user->set('user_id', '123');
+$user->set('user_pass', 'password');
+$user->set('user_name', 'Mary Smith');
+$user->set('e_mail', 'user@example.com');
+```
+
+### Checking Only Parameter Validation
+
+You can check the validation for a specified column name and value using the `validate()` method. This method returns the validation result as a boolean.
+
+```php
+<?php
+use Nene\Xion\ControllerBase;
+
+$user = new Database\User();
+$result = $user->validate('ColumnName', 'testValue');
+```
+
+
+
