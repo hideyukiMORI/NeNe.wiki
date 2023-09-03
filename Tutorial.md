@@ -155,3 +155,52 @@ const DB_NAME = 'nene-php';             // DATABASE NAME
 Make sure to set `DB_TYPE` to `MySQL`. You can leave the `DB_DIR` and `DB_FILE` constants as they are, as these are specific to SQLite3 setups.
 
 
+## Creating a Model
+
+By crafting a Model class, you empower your application to interact seamlessly with database tables.
+
+For illustrative purposes, let's walk through creating a model for a user table. Assume we have the following table structure:
+
+| Field       | Type         | Null | Key | Default | Extra          |
+|-------------|--------------|------|-----|---------|----------------|
+| id          | int(11)      | NO   | PRI | NULL    | auto_increment |
+| user_id     | varchar(50)  | NO   |     | NULL    |                |
+| user_pass   | varchar(50)  | NO   |     | NULL    |                |
+| user_name   | varchar(50)  | NO   |     | NULL    |                |
+| e_mail      | varchar(100) | YES  |     | NULL    |                |
+| created_at  | datetime     | YES  |     | NULL    |                |
+| updated_at  | datetime     | YES  |     | NULL    |                |
+
+Using the column details above, we'll construct the User Model class. This class, which extends DataModelBase, will encapsulate the aforementioned columns as properties:
+
+```php
+<?php
+namespace Nene\Database;
+
+use Nene\Xion\DataModelBase as DataModelBase;
+
+class UserModel extends DataModelBase
+{
+    protected static $schema = [
+        'id'         => self::INTEGER,
+        'user_id'    => parent::STRING,
+        'user_pass'  => parent::STRING,
+        'user_name'  => parent::STRING,
+        'e_mail'     => parent::STRING,
+        'is_deleted' => parent::STRING,
+        'created_at' => self::DATETIME,
+        'updated_at' => self::DATETIME
+    ];
+
+    protected static $validation = [
+        'user_id'    => ['required' => true],
+        'created_at' => ['required' => true],
+        'updated_at' => ['required' => true],
+        'user_id'    => ['required' => true, 'maxlength' => 64],
+        'user_pass'  => ['required' => true, 'maxlength' => 64, 'minlength' => 6],
+        'user_name'  => ['required' => true, 'maxlength' => 255],
+        'e_mail'     => ['required' => true, 'maxlength' => 255],
+        'is_deleted' => ['required' => true, 'bool' => true]
+    ];
+}
+```
