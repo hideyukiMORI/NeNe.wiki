@@ -229,4 +229,19 @@ abstract class DataModelBase
 Incorporate these constants to consistently define and manage the data types within your models.
 
 
+### The `$validation` Variable
+
+The `$validation` variable defines validation rules for data before it's saved to the database. By using this variable, you can ensure input data conforms to the expected format and range. This helps prevent saving unauthorized or unexpected data, enhancing the application's robustness. Proper validation rules are essential for data consistency and to catch user input errors beforehand.
+
+| Rule          | Description   |
+|:--------------|:-------------|
+| `required`    | If set to `true`, the corresponding property is mandatory. |
+| `maxlength`   | The value for the corresponding property must have a character count less than or equal to this number. |
+| `minlength`   | The value for the corresponding property must have a character count greater than or equal to this number. |
+| `zeroOrLength`| The value for the corresponding property must have a character count of either this number or zero. |
+| `length`      | The value for the corresponding property must have a character count matching this number. |
+| `enum`        | The value for the corresponding property must be one of the values in this array. |
+| `bool`        | If set to `true`, the corresponding property's value must be either 1 or 0. |
+
+Using the `$validation` variable, you can clearly define and manage validation requirements for each model property.
 
