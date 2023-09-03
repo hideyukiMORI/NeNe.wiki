@@ -316,6 +316,38 @@ In this framework's data handling, we utilize two primary components: the model 
 - The mapper is responsible for operations on the database, such as creating, reading, updating, and deleting model objects.
 - For instance, you can add model data to a database table using the `insert()` method.
 
+## Adding Data to the Database Using the Model and Mapper
 
+To delve into how to add data to the database using the combination of the model (`User`) and the mapper, we'll detail each step of the process.
 
+### 1. Initializing the Model
+First, create an instance of the user.
 
+```php
+<?php
+$user = new Database\User();
+```
+
+### 2. Setting the Data
+Use the `setParam()` method to set the data you want to store in the User model.
+
+```php
+<?php
+$user->setParam('user_id', '123')
+    ->setParam('user_pass', 'password')
+    ->setParam('user_name', 'Mary Smith')
+    ->setParam('e_mail', 'user@example.com');
+```
+
+### 3. Using the Mapper
+Once the data is set in the model, utilize the mapper to add this data to the database. The mapper acts as a bridge between the model and the database, encapsulating specific database operations (in this case, `insert`).
+
+```php
+<?php
+$user->setParam('user_id', '123')
+    ->setParam('user_pass', 'password')
+    ->setParam('user_name', 'Mary Smith')
+    ->setParam('e_mail', 'user@example.com');
+```
+
+Through this design, combining the model and mapper effectively allows for simple and efficient database operations. The model defines the "what" of the data, while the mapper dictates "how" that data interacts with the database.
