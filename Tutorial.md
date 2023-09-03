@@ -344,10 +344,8 @@ Once the data is set in the model, utilize the mapper to add this data to the da
 
 ```php
 <?php
-$user->setParam('user_id', '123')
-    ->setParam('user_pass', 'password')
-    ->setParam('user_name', 'Mary Smith')
-    ->setParam('e_mail', 'user@example.com');
+$userMapper = new Database\UserMapper();
+$userMapper->insert($user);
 ```
 
 Through this design, combining the model and mapper effectively allows for simple and efficient database operations. The model defines the "what" of the data, while the mapper dictates "how" that data interacts with the database.
