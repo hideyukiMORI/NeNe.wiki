@@ -204,3 +204,5 @@ class UserModel extends DataModelBase
     ];
 }
 ```
+
+When designing your application, leverage this model structure to ensure a systematic approach to database interactions.
